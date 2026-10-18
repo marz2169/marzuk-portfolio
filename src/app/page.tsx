@@ -317,9 +317,10 @@ export default function Home() {
               Nine pieces of operational accounting work
             </h3>
             <p className="mt-3 text-slate-600">
-              Each card links to a detailed walkthrough below with the source
-              workbook available to download. Every sample is an illustrative
-              practice project modelled on a real-world business scenario.
+              Each card links to a detailed walkthrough below, and seven of the
+              nine include the source workbook to download. Every sample is an
+              illustrative practice project modelled on a real-world business
+              scenario.
             </p>
           </div>
 
@@ -364,7 +365,7 @@ export default function Home() {
           <p className="mt-2 text-slate-600 max-w-3xl">
             Each section below shows the case-study scenario, the function
             area, key figures, the data prepared and the process I followed.
-            Download the source workbook on any sample.
+            Where a workbook is available, download it from the sample.
           </p>
         </div>
         {SAMPLES.map((s) => (
