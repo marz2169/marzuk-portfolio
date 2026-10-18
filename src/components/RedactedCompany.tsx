@@ -24,7 +24,7 @@ export function RedactedCompany({ company, variant = "default", showIndustry = t
           <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          Case Study
+          Practice Project
         </span>
         {showIndustry && (
           <span className={variant === ("dark" as string) ? "text-white/70 text-xs" : "text-slate-600 text-xs"}>{industry}</span>

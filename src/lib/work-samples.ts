@@ -58,7 +58,7 @@ export const SAMPLES: WorkSample[] = [
       "Processed manual expense reports for non-cardholder staff. Receipts verified against company policy, GL coded, routed for departmental approval and scheduled for EFT reimbursement.",
     process:
       "Receipts verified against policy. GL coded by category. Approval routed to department manager. Reimbursement scheduled via EFT. Queries logged on items pending follow-up.",
-    file: "/1_Manual_Expense_Reports_CompassCanada.xlsx",
+    file: "/1_Manual_Expense_Reports_Foodservice_Practice.xlsx",
     metrics: [
       { label: "Total Reports", value: "$1,863.04" },
       { label: "Approved", value: "$1,167.89" },
@@ -94,7 +94,7 @@ export const SAMPLES: WorkSample[] = [
       "Maintained the outgoing payments register across four payment methods and two currencies. All payments matched to approved invoices through a three-way match before release.",
     process:
       "Three-way match against PO, goods receipt and invoice. USD wires converted at daily rate with FX gain or loss posted at month-end. Cheques logged for positive-pay bank reconciliation.",
-    file: "/2_Outgoing_Payments_Register_HurNusrat.xlsx",
+    file: "/2_Outgoing_Payments_Register_FashionRetail_Practice.xlsx",
     metrics: [
       { label: "Total Disbursed", value: "$165,748" },
       { label: "EFT", value: "$98,330" },
@@ -131,7 +131,7 @@ export const SAMPLES: WorkSample[] = [
       "Posted daily customer receipts and applied them against the AR sub-ledger. Partial payments left open balances on the original invoice. Unapplied credits cleared on the customer's next invoice.",
     process:
       "Receipts deposited daily, applied to oldest open invoice unless remittance advice specifies otherwise. Variance column reconciled to zero on every application.",
-    file: "/3_Cash_Receipts_Application_GoSales.xlsx",
+    file: "/3_Cash_Receipts_Application_DirectSales_Practice.xlsx",
     metrics: [
       { label: "Total Receipts", value: "$124,756" },
       { label: "Variance", value: "$0" },
@@ -168,7 +168,7 @@ export const SAMPLES: WorkSample[] = [
       "Logged and resolved AP queries raised by Procurement, Operations, Design Studio, Finance and Marketing. Each query investigated against PO, goods receipt, vendor statement and tax rules before a response was issued.",
     process:
       "Service targets: High priority closed within 2 business days, Medium within 4 days, Low within 5 days. Resolution requires supporting documentation referenced in the response.",
-    file: "/4_AP_Query_Tracker_CompassCanada.xlsx",
+    file: "/4_AP_Query_Tracker_Foodservice_Practice.xlsx",
     metrics: [
       { label: "Queries Logged", value: "9" },
       { label: "Resolved", value: "6" },
@@ -201,7 +201,7 @@ export const SAMPLES: WorkSample[] = [
       "Prepared and posted the standard month-end journal entry package including unbilled accruals, depreciation, amortization, prepaid amortization, payroll accrual, FX revaluation, reclasses and sales tax.",
     process:
       "Each entry supported by a working paper and reviewed before posting. All accruals flagged for reversal on the first day of the following period.",
-    file: "/5_Month_End_Journal_Entries_HurNusrat.xlsx",
+    file: "/5_Month_End_Journal_Entries_FashionRetail_Practice.xlsx",
     metrics: [
       { label: "Entries Posted", value: "8" },
       { label: "Total Debits", value: "$59,745" },
@@ -243,7 +243,7 @@ export const SAMPLES: WorkSample[] = [
       "Reconciled nine delegated balance sheet accounts to independent supporting records: bank statements, sub-ledgers and working papers. Variances documented with reconciling items and cleared the following period.",
     process:
       "GL balance compared against independent support. Variances flagged with reconciling items. Sign-off required by preparer and reviewer before close.",
-    file: "/6_GL_Account_Reconciliations_GoSales.xlsx",
+    file: "/6_GL_Account_Reconciliations_DirectSales_Practice.xlsx",
     metrics: [
       { label: "Accounts Reconciled", value: "9" },
       { label: "Total GL", value: "$730,915" },
@@ -277,7 +277,7 @@ export const SAMPLES: WorkSample[] = [
       "Tracked Canadian indirect tax filings across federal, Quebec and BC jurisdictions. Returns prepared from the sales tax sub-ledger and reconciled to the GL control accounts before submission.",
     process:
       "Sales tax sub-ledger reconciled to GL control accounts. NRT filed weekly. GST/HST, QST and PST on assigned monthly, quarterly and annual cycles. Filing deadlines monitored to avoid interest and penalties.",
-    file: "/7_Tax_Returns_Tracker_HurNusrat.xlsx",
+    file: "/7_Tax_Returns_Tracker_FashionRetail_Practice.xlsx",
     metrics: [
       { label: "Taxable Sales", value: "$5.73M" },
       { label: "Tax Collected", value: "$728,801" },

@@ -14,6 +14,7 @@ type Props = {
 
 const DEFAULT_NAV: NavLink[] = [
   { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
   { href: "#featured", label: "Featured" },
   { href: "#samples", label: "Work" },
   { href: "#skills", label: "Skills" },
@@ -56,7 +57,7 @@ export function SiteHeader({
                 <span className="text-slate-400">←</span> Back to Portfolio
               </p>
               <p className="text-sm font-bold text-slate-900 leading-tight tracking-tight">
-                {pageTitle || "Case Study"}
+                {pageTitle || "Practice Project"}
               </p>
             </div>
           )}

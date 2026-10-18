@@ -32,7 +32,7 @@ export default function FullCyclePage() {
 
       <section className="bg-white border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
-          <p className="section-eyebrow">Featured Case Study</p>
+          <p className="section-eyebrow">Featured Practice Project</p>
           <h1 className="display-heading mt-3 text-4xl md:text-6xl text-slate-900">
             Full Accounting Cycle, Fiscal Year 2022
           </h1>
@@ -56,7 +56,7 @@ export default function FullCyclePage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="/Hur_Nusrat_Financial_Statements.xlsx"
+              href="/FashionRetail_FY22_Full_Cycle_Statements_Practice.xlsx"
               download
               className="btn-primary text-sm"
             >

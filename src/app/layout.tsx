@@ -22,9 +22,9 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   title: "Marzuk Haider Chowdhury | Accounting Portfolio",
   description:
-    "Accounting work portfolio of Marzuk Haider Chowdhury. Full-cycle financial statement preparation including general journal, T-accounts, trial balance, income statement and balance sheet. Based in Burnaby, BC.",
+    "Accounting work portfolio of Marzuk Haider Chowdhury. Accounts payable and accounting professional with 8+ years of experience, plus full-cycle accounting practice projects: journal entries, reconciliations, AP, AR and financial statements. Based in Coquitlam, BC.",
   keywords:
-    "Marzuk Chowdhury, Accounting Portfolio, Accountant, Financial Statements, Journal Entries, Trial Balance, Income Statement, Balance Sheet, AP, AR, Reconciliations, SAP, Microsoft Dynamics 365, Xero",
+    "Marzuk Chowdhury, Accounting Portfolio, Accounts Payable, Accounting Professional, Bookkeeping, Financial Statements, Journal Entries, Trial Balance, Income Statement, Balance Sheet, AP, AR, Reconciliations, QuickBooks, SAP, Microsoft Dynamics 365, Xero",
   authors: [{ name: "Marzuk Haider Chowdhury" }],
   creator: "Marzuk Haider Chowdhury",
 };

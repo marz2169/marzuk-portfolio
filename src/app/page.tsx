@@ -34,27 +34,30 @@ export default function Home() {
               Marzuk Haider Chowdhury
             </h1>
             <h2 className="mt-3 text-xl md:text-2xl text-slate-600 font-medium fade-up fade-up-3">
-              Accountant &nbsp;<span className="text-slate-300">·</span>&nbsp; Burnaby, BC
+              Accounts Payable &amp; Accounting Professional &nbsp;<span className="text-slate-300">·</span>&nbsp; Coquitlam, BC
             </h2>
             <p className="mt-6 text-base md:text-lg text-slate-700 max-w-2xl leading-relaxed">
-              Detail-oriented accountant working through a portfolio of
-              full-cycle accounting practice projects. Each case study models
-              a realistic business scenario, covering financial statements,
-              AP and AR processing, month-end journal entries, GL
-              reconciliations and indirect tax filings. Every workbook was
-              prepared and reconciled in Excel, Xero, SAP and Microsoft
-              Dynamics 365.
+              Accounting professional with 8+ years of hands-on accounts
+              payable, reconciliation and bookkeeping experience, including six
+              years as an Administrative Accounting Supervisor and freelance
+              bookkeeping since 2025. This portfolio adds full-cycle practice
+              projects covering financial statements, AP and AR, month-end
+              journal entries, GL reconciliations and indirect tax, prepared in
+              Excel, QuickBooks, Xero, SAP and Microsoft Dynamics 365.
             </p>
             <div className="mt-5">
-              <ToolsUsed tools={["Microsoft 365", "Xero", "SAP", "Microsoft Dynamics 365", "Excel"]} />
+              <ToolsUsed tools={["Excel", "QuickBooks", "Xero", "SAP", "Microsoft Dynamics 365", "Microsoft 365"]} />
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/work/hur-nusrat" className="btn-primary">
+              <Link href="/work/full-cycle-close" className="btn-primary">
                 View Full-Cycle Statements
                 <span aria-hidden>→</span>
               </Link>
               <a href="#samples" className="btn-secondary">
                 Browse 9 Work Samples
+              </a>
+              <a href="/Marzuk-Haider-Chowdhury-Resume.pdf" className="btn-secondary" target="_blank" rel="noopener noreferrer">
+                Download Resume (PDF)
               </a>
             </div>
             <dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl">
@@ -117,7 +120,7 @@ export default function Home() {
                 Open to Opportunities
               </span>
               <p className="mt-3 text-sm text-slate-700 leading-snug">
-                Full-cycle accounting work, reconciliations and clean audit-ready schedules.
+                Open work permit, no sponsorship needed. Available to start immediately.
               </p>
             </div>
           </div>
@@ -134,42 +137,86 @@ export default function Home() {
           </div>
           <div className="md:col-span-2 space-y-5 text-slate-700 leading-relaxed">
             <p>
-              This portfolio is a set of <strong className="text-slate-900">full-cycle accounting practice projects</strong> I built to demonstrate
-              the day-to-day craft of corporate accounting. Each case study
-              models a realistic business scenario — a fashion retailer, a
-              foodservice operator and a multi-channel direct-sales business — and
-              walks through journal entries, ledger postings, trial balances,
-              financial statements, AP and AR processing, monthly close and
-              indirect tax filings.
+              I have spent <strong className="text-slate-900">8+ years in accounting and administration</strong>.
+              I joined Hur Nusrat in 2016 as an Administrative Accounting
+              Assistant, working full time while completing my studies part
+              time, and was promoted to Administrative Accounting Supervisor in
+              2019. I ran accounts payable and vendor payments, reconciled daily
+              sales and revenue records, prepared cash-flow and P&amp;L reports
+              for ownership, supported the annual audit, and supervised and
+              trained bookkeeping and data-entry staff. I kept the role going
+              remotely after moving to Canada in 2022, and since 2025 I have
+              worked as a freelance bookkeeper.
             </p>
             <p>
-              The numbers are illustrative, but the work is the work: every
-              entry balances, every reconciliation ties, every statement
-              follows Canadian accounting conventions. The workbooks were
-              prepared and reconciled in
-              <strong className="text-slate-900"> SAP</strong>,
-              <strong className="text-slate-900"> Microsoft Dynamics 365 Finance &amp; Operations</strong>,
-              <strong className="text-slate-900"> Xero</strong> and
-              <strong className="text-slate-900"> Excel</strong>.
+              The work on this site is a set of <strong className="text-slate-900">full-cycle accounting practice projects</strong> I
+              built to show that craft in detail. Each one models a realistic
+              business scenario (a fashion retailer, a foodservice operator and a
+              direct-sales business). The numbers are illustrative, but every
+              entry balances, every reconciliation ties and every statement
+              follows Canadian accounting conventions.
             </p>
             <p>
-              I am looking for accounting roles that reward exactly this kind
-              of craft: accurate posting, disciplined monthly reconciliations,
-              and clean, audit-ready supporting schedules.
+              I am looking for accounts payable, accounting and administrative
+              roles in Metro Vancouver, and I am open to relocating within
+              Canada.
             </p>
             <div className="grid sm:grid-cols-3 gap-3 pt-4">
               <div className="kpi-card">
-                <p className="text-xs uppercase tracking-wider text-slate-500">FY22 Net Income</p>
+                <p className="text-xs uppercase tracking-wider text-slate-500">FY22 Net Income (practice)</p>
                 <p className="mt-1 text-xl font-semibold brand-text tabular">$276,675</p>
               </div>
               <div className="kpi-card">
-                <p className="text-xs uppercase tracking-wider text-slate-500">FY22 ROE</p>
+                <p className="text-xs uppercase tracking-wider text-slate-500">FY22 ROE (practice)</p>
                 <p className="mt-1 text-xl font-semibold brand-text tabular">33.5%</p>
               </div>
               <div className="kpi-card">
-                <p className="text-xs uppercase tracking-wider text-slate-500">Mar 2024 Payments</p>
+                <p className="text-xs uppercase tracking-wider text-slate-500">Mar 2024 Payments (practice)</p>
                 <p className="mt-1 text-xl font-semibold brand-text tabular">$165,748</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section id="experience" className="py-16 md:py-20 bg-white border-t border-slate-200">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+          <div>
+            <p className="section-eyebrow">Experience</p>
+            <h3 className="display-heading mt-3 text-3xl md:text-4xl text-slate-900">Where I have worked</h3>
+            <p className="mt-3 text-slate-600">
+              Real roles, most recent first. Full details are in my resume.
+            </p>
+            <a href="/Marzuk-Haider-Chowdhury-Resume.pdf" className="btn-primary text-sm mt-5 inline-flex" target="_blank" rel="noopener noreferrer">
+              Download Resume (PDF)
+            </a>
+          </div>
+          <div className="md:col-span-2 space-y-4">
+            {EXPERIENCE.map((job) => (
+              <div key={job.title + job.period} className="kpi-card">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 className="text-base font-bold text-slate-900">{job.title}</h4>
+                  <span className="text-xs font-semibold text-slate-500 tabular">{job.period}</span>
+                </div>
+                <p className="text-sm text-slate-600">{job.org} &nbsp;·&nbsp; {job.place}</p>
+                <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
+                  {job.points.map((pt) => (
+                    <li key={pt} className="flex gap-2">
+                      <span className="text-amber-600 mt-0.5">▸</span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className="kpi-card">
+              <h4 className="text-base font-bold text-slate-900">Education &amp; Certification</h4>
+              <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
+                <li className="flex gap-2"><span className="text-amber-600 mt-0.5">▸</span><span>Pearson Edexcel International A Levels: Accounting A*, Economics B, Mathematics B (2021)</span></li>
+                <li className="flex gap-2"><span className="text-amber-600 mt-0.5">▸</span><span>Google Data Analytics Professional Certificate, Coursera (2024)</span></li>
+                <li className="flex gap-2"><span className="text-amber-600 mt-0.5">▸</span><span>Languages: English (fluent), Bengali (native), Hindi (fluent)</span></li>
+              </ul>
             </div>
           </div>
         </div>
@@ -194,7 +241,7 @@ export default function Home() {
                 key ratios calculated on the closing position.
               </p>
             </div>
-            <Link href="/work/hur-nusrat" className="btn-primary text-sm">
+            <Link href="/work/full-cycle-close" className="btn-primary text-sm">
               Open full case study →
             </Link>
           </div>
@@ -203,7 +250,7 @@ export default function Home() {
             {FEATURED_STATEMENTS.map((s, i) => (
               <ScrollFadeIn key={s.id} delay={i * 60}>
               <Link
-                href={`/work/hur-nusrat#${s.id}`}
+                href={`/work/full-cycle-close#${s.id}`}
                 className="statement-card p-6 block"
               >
                 <div className="flex items-start justify-between">
@@ -340,7 +387,7 @@ export default function Home() {
             <SkillBlock
               title="Tax &amp; Reporting"
               items={[
-                "GST/HST, QST, PST and NRT filings",
+                "GST/HST, QST, PST and NRT filing practice",
                 "Sales tax sub-ledger reconciliation",
                 "Working capital and liquidity ratios",
                 "Gross margin and profitability analysis",
@@ -350,31 +397,31 @@ export default function Home() {
             <SkillBlock
               title="Accounting Software"
               items={[
-                "SAP (full-cycle posting, period-end close)",
-                "Microsoft Dynamics 365 Finance & Operations",
+                "QuickBooks (bookkeeping and ledgers)",
                 "Xero (AP, AR, bank reconciliation)",
-                "QuickBooks Online",
-                "Microsoft Excel (advanced formulas, pivots, Power Query)",
+                "SAP",
+                "Microsoft Dynamics 365",
+                "Microsoft Excel (formulas, pivot tables, reconciliations)",
               ]}
             />
             <SkillBlock
               title="Productivity &amp; Collaboration"
               items={[
-                "Microsoft 365 (Excel, Word, Outlook, Teams)",
+                "Microsoft 365 (Excel, Word, Outlook, PowerPoint, Teams)",
                 "Google Workspace",
-                "Salesforce, HubSpot CRM",
-                "DocuSign and Adobe Acrobat",
-                "Asana and Notion",
+                "Asana",
+                "CRM systems (client and transaction records)",
+                "SQL and Python (Google Data Analytics coursework)",
               ]}
             />
             <SkillBlock
               title="Soft Skills"
               items={[
-                "Cross-functional collaboration",
-                "Inter-departmental query resolution",
+                "Staff supervision, training and work review",
+                "Coordination across accounting, production and customer service",
+                "Discrepancy investigation and resolution",
                 "Vendor and customer correspondence",
-                "Preparer and reviewer sign-off discipline",
-                "Deadline-driven filing calendar management",
+                "Accuracy at volume (200+ transactions a day)",
               ]}
             />
           </div>
@@ -391,8 +438,9 @@ export default function Home() {
             Available for accounting opportunities
           </h3>
           <p className="mt-4 text-slate-600 max-w-2xl mx-auto">
-            Happy to walk through any of these workbooks, share my
-            reconciliation approach in detail, or sit a short Excel exercise.
+            Happy to walk through any of these workbooks, talk about my
+            accounts payable and reconciliation experience, or sit a short
+            Excel exercise. Open work permit, no sponsorship needed.
           </p>
           <div className="mt-10 grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
             <ContactCard
@@ -410,7 +458,7 @@ export default function Home() {
             <ContactCard
               icon={<LinkedInLogo />}
               label="LinkedIn"
-              value="marzuk-chowdhury"
+              value="linkedin.com/in/marzuk-chowdhury-741a951b7"
               href="https://www.linkedin.com/in/marzuk-chowdhury-741a951b7/"
             />
           </div>
@@ -434,7 +482,7 @@ export default function Home() {
             <div>
               <p className="text-sm font-bold text-white">Marzuk Haider Chowdhury</p>
               <p className="text-xs text-slate-400 uppercase tracking-[0.14em] font-semibold mt-0.5">
-                Accounting Portfolio &nbsp;·&nbsp; Burnaby, BC
+                Accounting Portfolio &nbsp;·&nbsp; Coquitlam, BC
               </p>
             </div>
           </div>
@@ -451,6 +499,64 @@ export default function Home() {
     </div>
   );
 }
+
+const EXPERIENCE = [
+  {
+    title: "Freelance Bookkeeper and Administrative Assistant",
+    org: "Self-employed",
+    place: "Coquitlam, BC / Remote",
+    period: "2025 - Present",
+    points: [
+      "Bookkeeping for clients, including recording transactions and preparing journal entries",
+      "Audit support: reviewing records and preparing supporting documentation",
+      "Administrative support and data entry, keeping client records accurate and up to date",
+    ],
+  },
+  {
+    title: "Administrative Accounting Supervisor",
+    org: "Hur Nusrat",
+    place: "Dhaka, Bangladesh / Remote from Coquitlam, BC",
+    period: "2019 - 2025",
+    points: [
+      "Oversaw accounts payable and vendor payments for suppliers, weavers, tailors and logistics providers",
+      "Reconciled daily sales and revenue records, investigated discrepancies and kept ledgers accurate in QuickBooks and Excel",
+      "Prepared cash-flow statements, P&L summaries and revenue forecasts for ownership, and schedules for the annual audit",
+      "Supervised and trained office assistants, data-entry clerks and bookkeeping staff",
+      "Used QuickBooks, Xero, SAP, Microsoft Dynamics 365 and Excel for accounting and operational records",
+    ],
+  },
+  {
+    title: "Administrative Accounting Assistant",
+    org: "Hur Nusrat",
+    place: "Dhaka, Bangladesh",
+    period: "2016 - 2019",
+    points: [
+      "Processed bank deposits, customer receipts, supplier payments and invoices",
+      "Investigated payment discrepancies and supported routine reconciliations",
+      "Maintained sales, inventory and accounting records for reporting and stock planning",
+    ],
+  },
+  {
+    title: "Customer Service Representative",
+    org: "Compass Group Canada",
+    place: "Burnaby, BC",
+    period: "2023 - 2024",
+    points: [
+      "Processed 200+ transactions a day with strong accuracy during high-volume periods",
+      "Cash handling and end-of-shift reconciliation",
+    ],
+  },
+  {
+    title: "Sales Associate",
+    org: "Go Sales",
+    place: "Vancouver, BC",
+    period: "2022 - 2023",
+    points: [
+      "Maintained transaction and client records in CRM systems",
+      "Onboarded and trained new team members; ranked in the top 5% of the sales team",
+    ],
+  },
+];
 
 const FEATURED_STATEMENTS = [
   {
