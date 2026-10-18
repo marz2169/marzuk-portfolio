@@ -7,6 +7,7 @@ import { ToolsUsed } from "@/components/ToolsUsed";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MobileQuickNav } from "@/components/MobileQuickNav";
 import { ScrollFadeIn } from "@/components/ScrollFadeIn";
+import { SpotTheError } from "@/components/SpotTheError";
 
 export default function Home() {
   const uniqueCompanies = Array.from(new Set(SAMPLES.map((s) => s.company)));
@@ -127,6 +128,25 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Start here: 60-second summary for recruiters */}
+      <section aria-label="Summary for recruiters" className="relative -mt-px bg-[var(--brand)] text-white">
+        <div className="max-w-6xl mx-auto px-6 py-8 md:py-10 grid md:grid-cols-[1.3fr_1fr] gap-8 items-center">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-teal-100/90">Start here &nbsp;·&nbsp; 60 seconds</p>
+            <ul className="mt-4 space-y-2.5 text-base md:text-lg leading-snug">
+              <li className="flex gap-3"><span className="text-amber-300 font-bold">01</span><span><strong>8+ years in accounts payable, reconciliations and bookkeeping</strong>, including six as a supervisor who trained the team.</span></li>
+              <li className="flex gap-3"><span className="text-amber-300 font-bold">02</span><span>Hands-on with <strong>QuickBooks, Xero, SAP, Microsoft Dynamics 365</strong> and Excel.</span></li>
+              <li className="flex gap-3"><span className="text-amber-300 font-bold">03</span><span><strong>Available now</strong> in Metro Vancouver. Open work permit, no sponsorship needed.</span></li>
+            </ul>
+          </div>
+          <div className="flex flex-wrap md:flex-col gap-3 md:items-stretch">
+            <a href="/Marzuk-Haider-Chowdhury-Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[var(--brand)] font-semibold px-5 py-3 shadow-sm hover:bg-teal-50 transition-colors">Download resume (PDF)</a>
+            <a href="mailto:marzukchowdhury23@gmail.com" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 text-white font-semibold px-5 py-3 hover:bg-white/10 transition-colors">Email me</a>
+            <a href="#demo" className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-300/60 text-amber-100 font-semibold px-5 py-3 hover:bg-white/10 transition-colors">Try the 60-second AP challenge <span aria-hidden>→</span></a>
+          </div>
+        </div>
+      </section>
+
       {/* About */}
       <section id="about" className="py-16 md:py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-sky-50/40 to-transparent pointer-events-none" aria-hidden />
@@ -219,6 +239,22 @@ export default function Home() {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Interactive AP demo */}
+      <section id="demo" className="py-16 md:py-20 bg-white border-t border-slate-200">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="mb-8 max-w-3xl">
+            <p className="section-eyebrow">Try It</p>
+            <h3 className="display-heading mt-3 text-3xl md:text-4xl text-slate-900">Spot the error before it gets paid</h3>
+            <p className="mt-3 text-slate-600">
+              Every day an AP desk matches the purchase order, the goods receipt and the
+              vendor invoice before money goes out. Here are three practice invoices with
+              one problem each. Find it, then see how I would resolve it.
+            </p>
+          </div>
+          <SpotTheError />
         </div>
       </section>
 

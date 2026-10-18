@@ -15,6 +15,7 @@ type Props = {
 const DEFAULT_NAV: NavLink[] = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
+  { href: "#demo", label: "Try It" },
   { href: "#featured", label: "Featured" },
   { href: "#samples", label: "Work" },
   { href: "#skills", label: "Skills" },
