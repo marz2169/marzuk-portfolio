@@ -40,7 +40,8 @@ export default function Home() {
             <p className="mt-6 text-base md:text-lg text-slate-700 max-w-2xl leading-relaxed">
               Accounting professional with 8+ years of hands-on accounts
               payable, reconciliation and bookkeeping experience, including six
-              years as an Administrative Accounting Supervisor and freelance
+              years as an Administrative Accounting Supervisor leading a team of
+              7 that processed close to 4,000 invoices a month, and freelance
               bookkeeping since 2025. This portfolio adds full-cycle practice
               projects covering financial statements, AP and AR, month-end
               journal entries, GL reconciliations and indirect tax, prepared in
@@ -134,7 +135,7 @@ export default function Home() {
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-teal-100/90">Start here &nbsp;·&nbsp; 60 seconds</p>
             <ul className="mt-4 space-y-2.5 text-base md:text-lg leading-snug">
-              <li className="flex gap-3"><span className="text-amber-300 font-bold">01</span><span><strong>8+ years in accounts payable, reconciliations and bookkeeping</strong>, including six as a supervisor who trained the team.</span></li>
+              <li className="flex gap-3"><span className="text-amber-300 font-bold">01</span><span><strong>8+ years in accounting and administration</strong>, including six as a supervisor leading a team of 7 that processed <strong>close to 4,000 invoices a month</strong>.</span></li>
               <li className="flex gap-3"><span className="text-amber-300 font-bold">02</span><span>Hands-on with <strong>QuickBooks, Xero, SAP, Microsoft Dynamics 365</strong> and Excel.</span></li>
               <li className="flex gap-3"><span className="text-amber-300 font-bold">03</span><span><strong>Available now</strong> in Metro Vancouver. Open work permit, no sponsorship needed.</span></li>
             </ul>
@@ -158,14 +159,17 @@ export default function Home() {
           <div className="md:col-span-2 space-y-5 text-slate-700 leading-relaxed">
             <p>
               I have spent <strong className="text-slate-900">8+ years in accounting and administration</strong>.
-              I joined Hur Nusrat in 2016 as an Administrative Accounting
+              I joined Hur Nusrat, one of Bangladesh&apos;s first e-commerce
+              fashion retailers, in 2016 as an Administrative Accounting
               Assistant, working full time while completing my studies part
               time, and was promoted to Administrative Accounting Supervisor in
-              2019. I ran accounts payable and vendor payments, reconciled daily
-              sales and revenue records, prepared cash-flow and P&amp;L reports
-              for ownership, supported the annual audit, and supervised and
-              trained bookkeeping and data-entry staff. I kept the role going
-              remotely after moving to Canada in 2022, and since 2025 I have
+              2019. I led a team of 7 that processed close to 4,000 invoices a
+              month: three-way matching, vendor payments and cheque runs,
+              reconciling daily sales and revenue records, collection calls on
+              overdue accounts, cash-flow and P&amp;L reports for ownership, and
+              the annual audit. After moving to Canada in 2022 I kept the role
+              going remotely in my evenings, during Dhaka business hours, while
+              working full time in customer service and sales. Since 2025 I have
               worked as a freelance bookkeeper.
             </p>
             <p>
@@ -220,6 +224,7 @@ export default function Home() {
                   <span className="text-xs font-semibold text-slate-500 tabular">{job.period}</span>
                 </div>
                 <p className="text-sm text-slate-600">{job.org} &nbsp;·&nbsp; {job.place}</p>
+                {job.about && <p className="mt-1 text-xs italic text-slate-500">{job.about}</p>}
                 <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
                   {job.points.map((pt) => (
                     <li key={pt} className="flex gap-2">
@@ -545,7 +550,8 @@ const EXPERIENCE = [
     period: "2025 - Present",
     points: [
       "Bookkeeping for clients, including recording transactions and preparing journal entries",
-      "Audit support: reviewing records and preparing supporting documentation",
+      "Reviewing clients' financial statements and supporting records to prepare them for audit",
+      "Building websites and AI-assisted tools and workflows for small-business clients",
       "Administrative support and data entry, keeping client records accurate and up to date",
     ],
   },
@@ -554,11 +560,13 @@ const EXPERIENCE = [
     org: "Hur Nusrat",
     place: "Dhaka, Bangladesh / Remote from Coquitlam, BC",
     period: "2019 - 2025",
+    about: "One of Bangladesh's first e-commerce fashion retailers (founded 2013), selling sarees, panjabis, kameez and traditional dress; 11 to 55 staff.",
     points: [
-      "Oversaw accounts payable and vendor payments for suppliers, weavers, tailors and logistics providers",
-      "Reconciled daily sales and revenue records, investigated discrepancies and kept ledgers accurate in QuickBooks and Excel",
+      "Led a team of 7 office assistants, data-entry clerks and bookkeeping staff that processed close to 4,000 invoices a month",
+      "Oversaw accounts payable: three-way matching of purchase orders, receipts and invoices, vendor payments and cheque runs for suppliers, weavers, tailors and logistics providers",
+      "Reconciled daily sales and revenue records, made collection calls on overdue accounts, and kept ledgers accurate in QuickBooks and Excel",
+      "Continued the role remotely from Coquitlam after 2022, working evenings during Dhaka business hours",
       "Prepared cash-flow statements, P&L summaries and revenue forecasts for ownership, and schedules for the annual audit",
-      "Supervised and trained office assistants, data-entry clerks and bookkeeping staff",
       "Used QuickBooks, Xero, SAP, Microsoft Dynamics 365 and Excel for accounting and operational records",
     ],
   },
