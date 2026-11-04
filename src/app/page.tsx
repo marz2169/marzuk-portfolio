@@ -248,7 +248,7 @@ export default function Home() {
           <Link href="/engineering" id="engineering" className="home-eng mt-8 flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#5eead4]">I also build software</p>
-              <p className="mt-1 text-lg font-semibold text-white">WriteHumanly, a live AI product I built and run on my own</p>
+              <p className="mt-1 text-lg font-semibold text-white">WriteHumanly, a live AI product, and Otto, an AI browser agent</p>
             </div>
             <span className="font-semibold text-[#5eead4]">See the engineering page →</span>
           </Link>

@@ -8,13 +8,13 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variab
 export const metadata = {
   title: "Engineering | Marzuk Haider Chowdhury",
   description:
-    "Applied AI engineer. WriteHumanly, a production LLM SaaS built solo: multi-model pipeline, fact-integrity checks, ground-truth evals and QLoRA fine-tuning.",
+    "Applied AI engineer. WriteHumanly, a production LLM SaaS built solo, and Otto, an open-source browser agent with guardrails, budgets and an eval suite.",
   openGraph: {
     type: "website",
     siteName: "Marzuk Haider Chowdhury | Engineering",
     title: "Marzuk Haider Chowdhury | Applied AI Engineer",
     description:
-      "WriteHumanly, a production LLM SaaS I built solo: multi-model pipeline, deterministic fact checks, ground-truth evals and QLoRA fine-tuning.",
+      "WriteHumanly, a production LLM SaaS I built solo with fact checks, ground-truth evals and QLoRA fine-tuning, plus Otto, an open-source browser agent with guardrails and an eval suite.",
     url: "https://marzuk-portfolio.vercel.app/engineering",
   },
   twitter: {
@@ -42,7 +42,25 @@ const PIPELINE = [
   { step: "06", name: "Ship", note: "or fall back to a verified result" },
 ];
 
-const STACK = ["TypeScript", "Node.js", "Next.js", "Convex", "Stripe", "Python", "PyTorch", "Hugging Face PEFT / TRL", "QLoRA", "Vitest", "OpenAI", "Gemini", "Claude Code"];
+const OTTO_LOOP = [
+  { step: "01", name: "Plan", note: "break the goal into steps" },
+  { step: "02", name: "Observe", note: "index the page and mark every element" },
+  { step: "03", name: "Decide", note: "one model call picks the next actions" },
+  { step: "04", name: "Act", note: "guardrails, approvals, fallback clicks" },
+  { step: "05", name: "Replan", note: "when stuck or looping" },
+  { step: "06", name: "Finish", note: "results, replay and a cost report" },
+];
+
+const OTTO_POINTS = [
+  "Screen-aware browser agent that does real multi-step web tasks and narrates each step as it works",
+  "LangGraph state machine (plan, observe, decide, act, replan) driving a real Playwright browser",
+  "Sees each page two ways: a DOM index with stable element ids and a matching set-of-marks screenshot",
+  "Guardrails enforced in code: domain allowlists at the network layer, no typing into password or card fields, approval before submit, send or pay",
+  "Hard budgets on steps, tokens, dollars and time, with a full replayable trajectory and screenshots for every step",
+  "Eval suite of 7 deterministic tasks, including a prompt-injection trap, that tracks false-success rate; 39 offline tests",
+];
+
+const STACK = ["TypeScript", "Node.js", "Next.js", "Convex", "Stripe", "Python", "Playwright", "LangGraph", "PyTorch", "Hugging Face PEFT / TRL", "QLoRA", "Vitest", "OpenAI", "Gemini", "Claude Code"];
 
 export default function EngineeringPage() {
   return (
@@ -118,6 +136,45 @@ export default function EngineeringPage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <a href="https://www.write-humanly.com" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-primary eng-btn-sm">VISIT WRITE-HUMANLY.COM</a>
             <a href="https://github.com/marzukchowdhury/writehumanly-ai" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-ghost eng-btn-sm">VIEW THE CODE</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 max-w-6xl mx-auto px-6 pt-10">
+        <div className="eng-card p-6 md:p-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="eng-h2">Otto</h2>
+            <span className="eng-mono text-[11px] tracking-[0.2em] text-[#fde68a]">OPEN-SOURCE BROWSER AGENT · 2026</span>
+          </div>
+          <p className="mt-3 max-w-3xl text-slate-300">
+            A friendly browser agent: you give it a goal, and it plans, opens a real browser, navigates, reads and fills forms
+            while telling you what it is doing. It always asks before anything irreversible.
+          </p>
+
+          <div className="mt-8 grid grid-cols-2 md:grid-cols-6 gap-3">
+            {OTTO_LOOP.map((p) => (
+              <div key={p.step} className="eng-step">
+                <div className="eng-mono text-[10px] text-[#5eead4]">{p.step}</div>
+                <div className="mt-1 font-bold text-white">{p.name}</div>
+                <div className="mt-1 text-xs text-slate-400 leading-snug">{p.note}</div>
+              </div>
+            ))}
+          </div>
+
+          <ul className="mt-8 grid md:grid-cols-2 gap-x-8 gap-y-3 text-sm text-slate-300">
+            {OTTO_POINTS.map((pt) => (
+              <li key={pt} className="flex gap-3"><span className="text-[#5eead4]">▹</span><span>{pt}</span></li>
+            ))}
+          </ul>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {["Python", "Playwright", "LangGraph", "Claude", "GPT-4o", "Local models", "FastAPI", "SQLite"].map((t) => (
+              <span key={t} className="eng-chip">{t}</span>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a href="https://github.com/marzukchowdhury/otto" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-primary eng-btn-sm">VIEW OTTO ON GITHUB</a>
           </div>
         </div>
       </section>
