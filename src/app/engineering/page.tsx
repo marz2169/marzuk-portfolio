@@ -8,19 +8,19 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variab
 export const metadata = {
   title: "Engineering | Marzuk Haider Chowdhury",
   description:
-    "Applied AI engineer. WriteHumanly, a production LLM SaaS built solo: multi-model pipeline, fact-integrity checks, ground-truth evals and QLoRA fine-tuning, plus machine learning projects.",
+    "Applied AI engineer. WriteHumanly, a production LLM SaaS built solo: multi-model pipeline, fact-integrity checks, ground-truth evals and QLoRA fine-tuning.",
   openGraph: {
     type: "website",
     siteName: "Marzuk Haider Chowdhury | Engineering",
     title: "Marzuk Haider Chowdhury | Applied AI Engineer",
     description:
-      "WriteHumanly, a production LLM SaaS I built solo: multi-model pipeline, deterministic fact checks, ground-truth evals and QLoRA fine-tuning. Plus machine learning projects.",
+      "WriteHumanly, a production LLM SaaS I built solo: multi-model pipeline, deterministic fact checks, ground-truth evals and QLoRA fine-tuning.",
     url: "https://marzuk-portfolio.vercel.app/engineering",
   },
   twitter: {
     card: "summary_large_image",
     title: "Marzuk Haider Chowdhury | Applied AI Engineer",
-    description: "WriteHumanly, a production LLM SaaS built solo, plus machine learning projects.",
+    description: "WriteHumanly, a production LLM SaaS built solo: multi-model pipeline, fact checks, evals and fine-tuning.",
   },
 };
 
@@ -122,9 +122,9 @@ export default function EngineeringPage() {
         </div>
       </section>
 
+      {COLLAB_PROJECTS.length > 0 && (
       <section className="relative z-10 max-w-6xl mx-auto px-6 pt-20">
-        <p className="eng-mono text-xs tracking-[0.3em] text-[#5eead4]">{"// MACHINE LEARNING PROJECTS"}</p>
-        <p className="mt-2 text-sm text-slate-400">Built with my friend Samin Tisar. I worked on the ML pipelines and automation.</p>
+        <p className="eng-mono text-xs tracking-[0.3em] text-[#5eead4]">{"// MORE PROJECTS"}</p>
         <div className="mt-6 grid md:grid-cols-3 gap-5">
           {COLLAB_PROJECTS.map((p) => (
             <div key={p.title} className="eng-card p-6 flex flex-col">
@@ -141,6 +141,7 @@ export default function EngineeringPage() {
           ))}
         </div>
       </section>
+      )}
 
       <section className="relative z-10 max-w-6xl mx-auto px-6 pt-20">
         <p className="eng-mono text-xs tracking-[0.3em] text-[#5eead4]">{"// STACK"}</p>

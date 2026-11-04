@@ -1,4 +1,4 @@
-// Engineering projects: WriteHumanly (own product) and ML projects built with Samin Tisar.
+// Engineering projects: WriteHumanly (own product), plus more projects as they ship.
 // Used on the home page (#engineering) and on its own page at /engineering.
 
 export const WRITEHUMANLY_POINTS = [
@@ -10,41 +10,8 @@ export const WRITEHUMANLY_POINTS = [
   "Found one vendor was 94-97% of serving cost and restructured the pipeline around a single call",
 ];
 
-export const COLLAB_PROJECTS = [
-  {
-    title: "Disaster Tweet Classification",
-    period: "May - Dec 2025",
-    points: [
-      "Hybrid NLP model combining DistilBERT embeddings with engineered text features",
-      "Features such as word counts, hashtags, VADER sentiment and location",
-      "Over 84% F1-score after fine-tuning and regularization",
-    ],
-    tools: "Python · PyTorch · DistilBERT · NLP",
-    repo: "https://github.com/samintisar/disaster-tweet-classification",
-  },
-  {
-    title: "Quant Portfolio Optimization",
-    period: "Aug - Dec 2025",
-    points: [
-      "Mean-Variance, CVaR and Black-Litterman optimization across 19 stocks with realistic constraints",
-      "Random Forest and XGBoost signals from 41+ technical indicators, 63.6% directional accuracy",
-      "Walk-forward backtesting with 7.5 bps transaction costs and a FastAPI service",
-    ],
-    tools: "Python · CVXPY · XGBoost · FastAPI",
-    repo: "https://github.com/samintisar/quant-portfolio-system",
-  },
-  {
-    title: "Hospitality Revenue Dashboard",
-    period: "May - Jun 2024",
-    points: [
-      "Interactive Power BI dashboard for hotel revenue, RevPAR, ADR, realization and occupancy",
-      "Three months of simulated booking records modelled in MySQL",
-      "City-level views of revenue drivers and booking trends",
-    ],
-    tools: "Power BI · MySQL · Data visualization",
-    repo: "https://github.com/samintisar/Hospitality_Domain_Analysis_Dashboard",
-  },
-];
+// More projects go here as they ship: { title, period, points, tools, repo }.
+export const COLLAB_PROJECTS: { title: string; period: string; points: string[]; tools: string; repo: string }[] = [];
 
 export function EngineeringSection() {
   return (
@@ -54,8 +21,7 @@ export function EngineeringSection() {
         <p className="section-eyebrow">Engineering</p>
         <h3 className="display-heading mt-3 text-3xl md:text-4xl text-slate-900">AI and data projects</h3>
         <p className="mt-3 text-slate-600">
-          WriteHumanly is my own product, built and run solo. The machine learning projects below are
-          collaborations with my friend Samin Tisar, where I worked on the ML pipelines and automation.
+          WriteHumanly is my own product, built and run solo: the product, backend, billing and the LLM system.
         </p>
       </div>
 
@@ -84,6 +50,7 @@ export function EngineeringSection() {
         </div>
       </div>
 
+      {COLLAB_PROJECTS.length > 0 && (
       <div className="mt-6 grid md:grid-cols-3 gap-4">
         {COLLAB_PROJECTS.map((p) => (
           <div key={p.title} className="kpi-card flex flex-col">
@@ -91,7 +58,6 @@ export function EngineeringSection() {
               <h4 className="text-base font-bold text-slate-900">{p.title}</h4>
               <span className="text-xs font-semibold text-slate-500 tabular whitespace-nowrap">{p.period}</span>
             </div>
-            <p className="mt-1 text-xs italic text-slate-500">Built with Samin Tisar</p>
             <ul className="mt-3 space-y-1.5 text-sm text-slate-700 flex-1">
               {p.points.map((pt) => (
                 <li key={pt} className="flex gap-2"><span className="text-amber-600 mt-0.5">▸</span><span>{pt}</span></li>
@@ -102,6 +68,7 @@ export function EngineeringSection() {
           </div>
         ))}
       </div>
+      )}
     </div>
   </section>
   );
