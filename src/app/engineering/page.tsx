@@ -10,9 +10,17 @@ export const metadata = {
   description:
     "Applied AI engineer. WriteHumanly, a production LLM SaaS built solo: multi-model pipeline, fact-integrity checks, ground-truth evals and QLoRA fine-tuning, plus machine learning projects.",
   openGraph: {
+    type: "website",
+    siteName: "Marzuk Haider Chowdhury | Engineering",
+    title: "Marzuk Haider Chowdhury | Applied AI Engineer",
+    description:
+      "WriteHumanly, a production LLM SaaS I built solo: multi-model pipeline, deterministic fact checks, ground-truth evals and QLoRA fine-tuning. Plus machine learning projects.",
+    url: "https://marzuk-portfolio.vercel.app/engineering",
+  },
+  twitter: {
+    card: "summary_large_image",
     title: "Marzuk Haider Chowdhury | Applied AI Engineer",
     description: "WriteHumanly, a production LLM SaaS built solo, plus machine learning projects.",
-    url: "https://marzuk-portfolio.vercel.app/engineering",
   },
 };
 
