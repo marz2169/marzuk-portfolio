@@ -1,17 +1,163 @@
-import { SiteHeader } from "@/components/SiteHeader";
-import { EngineeringSection } from "@/components/EngineeringSection";
+import Link from "next/link";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { WRITEHUMANLY_POINTS, COLLAB_PROJECTS } from "@/components/EngineeringSection";
+
+const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-eng" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-eng-mono" });
 
 export const metadata = {
   title: "Engineering | Marzuk Haider Chowdhury",
   description:
-    "WriteHumanly, a production LLM SaaS built solo (multi-model pipeline, fact-integrity checks, ground-truth evals, QLoRA fine-tuning), plus machine learning projects.",
+    "Applied AI engineer. WriteHumanly, a production LLM SaaS built solo: multi-model pipeline, fact-integrity checks, ground-truth evals and QLoRA fine-tuning, plus machine learning projects.",
+  openGraph: {
+    title: "Marzuk Haider Chowdhury | Applied AI Engineer",
+    description: "WriteHumanly, a production LLM SaaS built solo, plus machine learning projects.",
+    url: "https://marzuk-portfolio.vercel.app/engineering",
+  },
 };
+
+const STATS = [
+  { value: "1,265", label: "commits in six months" },
+  { value: "~62K", label: "lines of TypeScript" },
+  { value: "290+", label: "regression tests" },
+  { value: "47-61%", label: "scorer agreement I uncovered" },
+  { value: "65.6→20.6%", label: "detector score after QLoRA" },
+  { value: "94-97%", label: "of cost traced to one vendor" },
+];
+
+const PIPELINE = [
+  { step: "01", name: "Generate", note: "N candidates across several models" },
+  { step: "02", name: "Fact gate", note: "reject any changed number, name or amount" },
+  { step: "03", name: "Rank", note: "cheap local scoring" },
+  { step: "04", name: "Verify", note: "one real detector call" },
+  { step: "05", name: "Repair", note: "fix only the flagged sentences" },
+  { step: "06", name: "Ship", note: "or fall back to a verified result" },
+];
+
+const STACK = ["TypeScript", "Node.js", "Next.js", "Convex", "Stripe", "Python", "PyTorch", "Hugging Face PEFT / TRL", "QLoRA", "Vitest", "OpenAI", "Gemini", "Claude Code"];
 
 export default function EngineeringPage() {
   return (
-    <div className="min-h-screen bg-slate-50">
-      <SiteHeader variant="detail" backHref="/" pageTitle="Engineering" navLinks={[]} />
-      <EngineeringSection />
+    <div className={`eng ${grotesk.variable} ${mono.variable}`}>
+      <div className="eng-grid" aria-hidden />
+      <div className="eng-glow" aria-hidden />
+
+      <header className="relative z-10 max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+        <Link href="/" className="eng-mono text-xs tracking-[0.2em] text-slate-400 hover:text-white">← ACCOUNTING PORTFOLIO</Link>
+        <nav className="flex gap-5 eng-mono text-xs tracking-[0.2em]">
+          <a href="#projects" className="text-slate-400 hover:text-white">PROJECTS</a>
+          <a href="https://github.com/marzukchowdhury" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white">GITHUB</a>
+          <a href="#contact" className="text-slate-400 hover:text-white">CONTACT</a>
+        </nav>
+      </header>
+
+      <section className="relative z-10 max-w-6xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28 text-center">
+        <p className="eng-mono text-xs md:text-sm tracking-[0.3em] text-[#5eead4]">MARZUK HAIDER CHOWDHURY · APPLIED AI ENGINEER</p>
+        <h1 className="eng-title mt-6">
+          THE MODEL PROPOSES.<br />
+          <span className="eng-title-accent">THE CODE DECIDES.</span>
+        </h1>
+        <p className="mt-6 max-w-2xl mx-auto text-slate-300 text-base md:text-lg">
+          I build LLM products people can trust: multi-model pipelines with deterministic checks, evaluations that decide what
+          ships, and the full SaaS around them.
+        </p>
+        <p className="mt-2 eng-mono text-xs text-[#fde68a]">Coquitlam, BC · open work permit · open to roles across Canada</p>
+        <div className="mt-10 flex flex-wrap justify-center gap-5">
+          <a href="#projects" className="eng-btn eng-btn-primary">VIEW PROJECTS</a>
+          <a href="/Marzuk-Haider-Chowdhury-AI-Engineer-Resume.pdf" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-secondary">DOWNLOAD RESUME</a>
+        </div>
+      </section>
+
+      <section className="relative z-10 max-w-6xl mx-auto px-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 rounded-2xl overflow-hidden border border-white/10">
+          {STATS.map((s) => (
+            <div key={s.label} className="bg-[#0d0d14]/90 p-6">
+              <div className="eng-stat">{s.value}</div>
+              <div className="eng-mono mt-1 text-[11px] tracking-[0.15em] uppercase text-slate-400">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="projects" className="relative z-10 max-w-6xl mx-auto px-6 pt-24">
+        <p className="eng-mono text-xs tracking-[0.3em] text-[#5eead4]">{"// FEATURED BUILD"}</p>
+        <div className="mt-4 eng-card p-6 md:p-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="eng-h2">WriteHumanly</h2>
+            <span className="eng-mono text-[11px] tracking-[0.2em] text-[#fde68a]">FOUNDER AND AI ENGINEER · 2026 TO PRESENT</span>
+          </div>
+          <p className="mt-3 max-w-3xl text-slate-300">
+            A live, paid LLM SaaS that rewrites AI-generated drafts so they read naturally, without changing the facts. I built
+            the product, backend, billing and the LLM system myself.
+          </p>
+
+          <div className="mt-8 grid grid-cols-2 md:grid-cols-6 gap-3">
+            {PIPELINE.map((p) => (
+              <div key={p.step} className="eng-step">
+                <div className="eng-mono text-[10px] text-[#5eead4]">{p.step}</div>
+                <div className="mt-1 font-bold text-white">{p.name}</div>
+                <div className="mt-1 text-xs text-slate-400 leading-snug">{p.note}</div>
+              </div>
+            ))}
+          </div>
+
+          <ul className="mt-8 grid md:grid-cols-2 gap-x-8 gap-y-3 text-sm text-slate-300">
+            {WRITEHUMANLY_POINTS.map((pt) => (
+              <li key={pt} className="flex gap-3"><span className="text-[#5eead4]">▹</span><span>{pt}</span></li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a href="https://www.write-humanly.com" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-primary eng-btn-sm">VISIT WRITE-HUMANLY.COM</a>
+            <a href="https://github.com/marzukchowdhury/writehumanly-ai" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-ghost eng-btn-sm">VIEW THE CODE</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 max-w-6xl mx-auto px-6 pt-20">
+        <p className="eng-mono text-xs tracking-[0.3em] text-[#5eead4]">{"// MACHINE LEARNING PROJECTS"}</p>
+        <p className="mt-2 text-sm text-slate-400">Built with my friend Samin Tisar. I worked on the ML pipelines and automation.</p>
+        <div className="mt-6 grid md:grid-cols-3 gap-5">
+          {COLLAB_PROJECTS.map((p) => (
+            <div key={p.title} className="eng-card p-6 flex flex-col">
+              <div className="eng-mono text-[11px] text-[#fde68a]">{p.period}</div>
+              <h3 className="mt-2 text-xl font-bold text-white">{p.title}</h3>
+              <ul className="mt-4 space-y-2 text-sm text-slate-300 flex-1">
+                {p.points.map((pt) => (
+                  <li key={pt} className="flex gap-2"><span className="text-[#5eead4]">▹</span><span>{pt}</span></li>
+                ))}
+              </ul>
+              <p className="mt-4 eng-mono text-[11px] text-slate-400">{p.tools}</p>
+              <a href={p.repo} target="_blank" rel="noopener noreferrer" className="mt-4 eng-mono text-xs tracking-[0.15em] text-[#5eead4] hover:text-white">VIEW REPOSITORY →</a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="relative z-10 max-w-6xl mx-auto px-6 pt-20">
+        <p className="eng-mono text-xs tracking-[0.3em] text-[#5eead4]">{"// STACK"}</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {STACK.map((t) => (
+            <span key={t} className="eng-chip">{t}</span>
+          ))}
+        </div>
+        <p className="mt-8 max-w-3xl text-sm text-slate-400">
+          Before engineering, I spent 8+ years running finance operations, leading a team that processed close to 4,000 invoices
+          a month. That is why my systems are built accuracy-first, with every number traceable.
+        </p>
+      </section>
+
+      <section id="contact" className="relative z-10 max-w-6xl mx-auto px-6 py-24 text-center">
+        <h2 className="eng-title text-[clamp(2rem,6vw,4rem)]">LET&apos;S BUILD SOMETHING <span className="eng-title-accent">TRUSTWORTHY.</span></h2>
+        <div className="mt-10 flex flex-wrap justify-center gap-5">
+          <a href="mailto:marzukchowdhury23@gmail.com" className="eng-btn eng-btn-primary">EMAIL ME</a>
+          <a href="https://www.linkedin.com/in/marzuk-chowdhury-741a951b7" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-secondary">LINKEDIN</a>
+          <a href="https://github.com/marzukchowdhury" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-ghost">GITHUB</a>
+        </div>
+        <p className="mt-12 eng-mono text-[11px] tracking-[0.2em] text-slate-500">
+          <Link href="/" className="hover:text-white">← BACK TO THE ACCOUNTING PORTFOLIO</Link>
+        </p>
+      </section>
     </div>
   );
 }

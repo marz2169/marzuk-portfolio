@@ -1,7 +1,7 @@
 // Engineering projects: WriteHumanly (own product) and ML projects built with Samin Tisar.
 // Used on the home page (#engineering) and on its own page at /engineering.
 
-const WRITEHUMANLY_POINTS = [
+export const WRITEHUMANLY_POINTS = [
   "1,265 commits and about 62K lines of TypeScript in six months, shipping to production most days",
   "Multi-model pipeline (OpenAI, Gemini, Gemma, Cerebras, Together) with a deterministic fact-integrity gate",
   "Closed-loop agent: generate, score, then repair only the flagged sentences, with safe fallbacks",
@@ -10,7 +10,7 @@ const WRITEHUMANLY_POINTS = [
   "Found one vendor was 94-97% of serving cost and restructured the pipeline around a single call",
 ];
 
-const COLLAB_PROJECTS = [
+export const COLLAB_PROJECTS = [
   {
     title: "Disaster Tweet Classification",
     period: "May - Dec 2025",
@@ -61,7 +61,7 @@ export function EngineeringSection() {
 
       <div className="mt-8 rounded-2xl bg-[var(--brand)] text-white p-6 md:p-8 shadow-sm">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h4 className="text-2xl font-bold">WriteHumanly</h4>
+          <h4 className="text-2xl font-bold" style={{ color: "#ffffff" }}>WriteHumanly</h4>
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-100/90">Founder and AI Engineer · 2026 to present</span>
         </div>
         <p className="mt-2 text-teal-50 max-w-3xl">
