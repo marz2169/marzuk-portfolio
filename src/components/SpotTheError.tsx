@@ -170,11 +170,11 @@ export function SpotTheError() {
 
   const cellClass = (cell: string) => {
     const base =
-      "tabular text-right px-2 py-1.5 rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-teal-600";
+      "tabular text-right px-2 py-1.5 rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-indigo-600";
     if (isSolved && sc.answer.includes(cell)) return `${base} bg-rose-100 text-rose-800 font-semibold ring-1 ring-rose-300`;
     if (wrong === cell) return `${base} bg-amber-100 text-amber-900 animate-[shake_0.35s_ease-in-out]`;
     if (isSolved) return `${base} text-slate-700`;
-    return `${base} text-slate-800 hover:bg-teal-50 cursor-pointer`;
+    return `${base} text-slate-800 hover:bg-indigo-50 cursor-pointer`;
   };
 
   const Cell = ({ id, children }: { id: string; children: React.ReactNode }) =>
@@ -317,12 +317,12 @@ export function SpotTheError() {
             </div>
           )}
           {isSolved && (
-            <div className="rounded-xl border border-teal-200 bg-teal-50/60 p-4 md:p-5">
-              <p className="text-sm font-semibold text-teal-900">
+            <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 md:p-5">
+              <p className="text-sm font-semibold text-indigo-900">
                 {solved[sc.id] ? "Found it. " : ""}
                 {sc.finding}
               </p>
-              <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-teal-800">How I would resolve it</p>
+              <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-indigo-800">How I would resolve it</p>
               <ol className="mt-2 space-y-1.5 text-sm text-slate-700 list-decimal pl-5">
                 {sc.resolution.map((r) => (
                   <li key={r}>{r}</li>
@@ -360,7 +360,7 @@ function Doc({
   return (
     <div
       className={`rounded-xl border bg-white p-4 ${
-        tone === "brand" ? "border-[var(--brand)] shadow-md ring-1 ring-teal-100" : "border-slate-200"
+        tone === "brand" ? "border-[var(--brand)] shadow-md ring-1 ring-indigo-100" : "border-slate-200"
       }`}
     >
       <div className="flex items-baseline justify-between mb-2">

@@ -15,11 +15,11 @@ type Props = {
 const DEFAULT_NAV: NavLink[] = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
-  { href: "#engineering", label: "Engineering" },
+  { href: "#featured", label: "Work" },
   { href: "#demo", label: "Try It" },
-  { href: "#featured", label: "Featured" },
-  { href: "#samples", label: "Work" },
   { href: "#skills", label: "Skills" },
+  { href: "/engineering", label: "Engineering" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export function SiteHeader({

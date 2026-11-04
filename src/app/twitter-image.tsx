@@ -17,7 +17,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "linear-gradient(135deg, #064148 0%, #0e4f54 55%, #115e59 100%)",
+          background: "linear-gradient(135deg, #141c40 0%, #1f2b5c 55%, #2e3d7a 100%)",
           color: "white",
           fontFamily: "sans-serif",
         }}
@@ -28,7 +28,7 @@ export default function OpengraphImage() {
               width: 64,
               height: 64,
               borderRadius: 16,
-              background: "#b88a3e",
+              background: "#c8912f",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -38,7 +38,7 @@ export default function OpengraphImage() {
           >
             MC
           </div>
-          <div style={{ fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: "#cdeae6" }}>
+          <div style={{ fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: "#d6dcf0" }}>
             Accounting Portfolio
           </div>
         </div>
@@ -48,7 +48,7 @@ export default function OpengraphImage() {
           <div style={{ marginTop: 18, fontSize: 36, color: "#f3e3c3" }}>
             Accounts Payable &amp; Accounting Professional
           </div>
-          <div style={{ marginTop: 14, fontSize: 28, color: "#d7efeb" }}>
+          <div style={{ marginTop: 14, fontSize: 28, color: "#d6dcf0" }}>
             8+ years in AP, reconciliations and bookkeeping · Coquitlam, BC
           </div>
         </div>
