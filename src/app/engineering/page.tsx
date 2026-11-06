@@ -8,7 +8,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variab
 export const metadata = {
   title: "Engineering | Marzuk Haider Chowdhury",
   description:
-    "Applied AI engineer. WriteHumanly, a production LLM SaaS built solo, Otto, an open-source browser agent with guardrails and an eval suite, and Wisp, a desktop AI companion.",
+    "Applied AI engineer. WriteHumanly, a production LLM SaaS built solo, Otto, an open-source browser agent with guardrails and an eval suite, and Pyxi, a desktop AI companion.",
   openGraph: {
     type: "website",
     siteName: "Marzuk Haider Chowdhury | Engineering",
@@ -60,13 +60,13 @@ const OTTO_POINTS = [
   "Eval suite of 7 deterministic tasks, including a prompt-injection trap, that tracks false-success rate; 39 offline tests",
 ];
 
-const WISP_POINTS = [
-  "A glowing presence beside your cursor that sees the screen (screenshot plus the Windows accessibility tree), talks by voice and points at what you need",
+const PYXI_POINTS = [
+  "A little firefly beside your cursor that sees the screen (screenshot plus the Windows accessibility tree), talks by voice and points at what you need",
   "3D explanations: the model writes a typed scene spec, never code, and a React Three Fiber renderer brings it to life over the real interface",
-  "Named agent teammates with handoffs: Scout drives a real browser through Otto, Quill writes from Scout's results",
-  "Ghost Walkthroughs replay any browser job as a tutorial, with a spotlight on each element that was clicked",
-  "Opt-in Memory Palace of screen history, and local-first voice (faster-whisper, Kokoro) with an optional fully local model mode",
-  "22 offline backend tests with a scripted brain, including a real Chromium run, plus an Electron smoke test",
+  "Hands when you allow it: after an Allow card it drives your real mouse and keyboard, and stops the moment you move the mouse or press Esc",
+  "Named agent teammates with handoffs: Scout drives a real browser through Otto, Quill writes, Sketch builds 3D scenes",
+  "Bookings that stop at the till: it fills the form, asks before the final click, and never pays; Ghost Walkthroughs replay any browser job as a tutorial",
+  "105 offline backend tests and 20 renderer tests, plus 16 everyday requests replayed through the real model",
 ];
 
 const STACK = ["TypeScript", "Node.js", "Next.js", "Convex", "Stripe", "Python", "Playwright", "LangGraph", "Electron", "React Three Fiber", "PyTorch", "Hugging Face PEFT / TRL", "QLoRA", "Vitest", "OpenAI", "Gemini", "Claude Code"];
@@ -191,17 +191,16 @@ export default function EngineeringPage() {
       <section className="relative z-10 max-w-6xl mx-auto px-6 pt-10">
         <div className="eng-card p-6 md:p-10">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="eng-h2">Wisp</h2>
+            <h2 className="eng-h2">Pyxi</h2>
             <span className="eng-mono text-[11px] tracking-[0.2em] text-[#fde68a]">DESKTOP AI COMPANION · 2026</span>
           </div>
           <p className="mt-3 max-w-3xl text-slate-300">
-            An experiment in a new kind of interface. Wisp lives on your desktop, answers questions about whatever is on
-            screen, shows you where to click, and builds 3D explanations. When you ask for real browser work, it hands the
-            job to Otto behind the scenes.
+            A little firefly on your desktop that sees your screen, talks with you, points at things, does the clicking when
+            you let it, and explains in 3D. When you ask for real browser work, it hands the job to Otto behind the scenes.
           </p>
 
           <div className="mt-6 eng-step inline-flex flex-wrap items-center gap-3 text-sm">
-            <span className="font-bold text-white">Wisp</span>
+            <span className="font-bold text-white">Pyxi</span>
             <span className="eng-mono text-xs text-slate-400">the product</span>
             <span className="text-[#5eead4]">→ delegates browser work to →</span>
             <span className="font-bold text-white">Otto</span>
@@ -209,7 +208,7 @@ export default function EngineeringPage() {
           </div>
 
           <ul className="mt-8 grid md:grid-cols-2 gap-x-8 gap-y-3 text-sm text-slate-300">
-            {WISP_POINTS.map((pt) => (
+            {PYXI_POINTS.map((pt) => (
               <li key={pt} className="flex gap-3"><span className="text-[#5eead4]">▹</span><span>{pt}</span></li>
             ))}
           </ul>
@@ -221,12 +220,13 @@ export default function EngineeringPage() {
           </div>
 
           <p className="mt-6 text-xs text-slate-500">
-            Windows first. Overlay structure builds on Clicky by Farza (MIT). Tested end to end with a scripted brain; a live
-            model session is next on the roadmap.
+            Windows first. Overlay structure builds on Clicky by Farza (MIT). Verified live on Claude Haiku 5.5 through
+            OpenRouter. Ships as a one-click Windows installer with a free beta that needs no API key.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-4">
-            <a href="https://github.com/marzukchowdhury/wisp" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-primary eng-btn-sm">VIEW WISP ON GITHUB</a>
+            <a href="https://pyxi-site.vercel.app" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-primary eng-btn-sm">VISIT PYXI</a>
+            <a href="https://github.com/marzukchowdhury/Pyxi" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-ghost eng-btn-sm">VIEW THE CODE</a>
           </div>
         </div>
       </section>
