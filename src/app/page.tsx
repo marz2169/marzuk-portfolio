@@ -283,6 +283,18 @@ export default function Home() {
 
 const EXPERIENCE = [
   {
+    title: "IT Systems and Support Coordinator",
+    org: "Mystictech.IO",
+    place: "Coquitlam, BC / Remote and on-site",
+    period: "Jan 2025 - Present",
+    points: [
+      "Onboard users at client businesses in Microsoft 365, SharePoint and Teams: accounts, permissions and profiles",
+      "Deploy and configure laptops, desktops and mobile devices with Microsoft Intune, and keep them patched",
+      "Helpdesk support across several client businesses: hardware, software, VPN and Wi-Fi",
+      "Explain technical problems in plain language and escalate complex cases with clear diagnostics",
+    ],
+  },
+  {
     title: "Freelance Bookkeeper and Administrative Assistant",
     org: "Self-employed",
     place: "Coquitlam, BC / Remote",
