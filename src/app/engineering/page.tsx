@@ -225,7 +225,7 @@ export default function EngineeringPage() {
           </p>
 
           <div className="mt-6 flex flex-wrap gap-4">
-            <a href="https://pyxi-site.vercel.app" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-primary eng-btn-sm">VISIT PYXI</a>
+            <a href="https://heypyxi.com" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-primary eng-btn-sm">VISIT PYXI</a>
             <a href="https://github.com/marzukchowdhury/Pyxi" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-ghost eng-btn-sm">VIEW THE CODE</a>
           </div>
         </div>
