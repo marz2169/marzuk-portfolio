@@ -8,7 +8,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variab
 export const metadata = {
   title: "Engineering | Marzuk Haider Chowdhury",
   description:
-    "Applied AI engineer. WriteHumanly, a production LLM SaaS built solo, Otto, an open-source browser agent with guardrails and an eval suite, and Pyxi, a desktop AI companion.",
+    "Applied AI engineer. WriteHumanly, a production LLM SaaS built solo, Otto, an open-source browser agent with guardrails and an eval suite, Pyxi, a desktop AI companion, SolomindLM, an AI research platform, and the RaidWorthy clip engine.",
   openGraph: {
     type: "website",
     siteName: "Marzuk Haider Chowdhury | Engineering",
@@ -69,7 +69,24 @@ const PYXI_POINTS = [
   "105 offline backend tests and 20 renderer tests, plus 16 everyday requests replayed through the real model",
 ];
 
-const STACK = ["TypeScript", "Node.js", "Next.js", "Convex", "Stripe", "Python", "Playwright", "LangGraph", "Electron", "React Three Fiber", "PyTorch", "Hugging Face PEFT / TRL", "QLoRA", "Vitest", "OpenAI", "Gemini", "Claude Code"];
+const SOLOMIND_POINTS = [
+  "Wrote the prompts behind the Studio features that turn research into reports, flashcards, quizzes, mind maps, infographics and podcast-style audio overviews",
+  "Tuned the LLM outputs and the generation pipeline for structure and quality",
+  "Worked on source ingestion for PDFs, images, audio and web pages, so uploaded material becomes content the AI can search and cite",
+  "Worked on the RAG chat: streaming answers with citations, @mentions of specific sources, multi-step deep research and literature reviews",
+  "Chat can pull in external web, academic and news search, and takes voice input",
+];
+
+const RAIDWORTHY_POINTS = [
+  "Turns a 4 to 5 hour stream VOD into ranked, ready-to-post 9:16 Shorts with titles and captions",
+  "Finds moments from loudness, reaction words, speech rate and chat-replay spikes, then Gemini picks the winners and writes hooks",
+  "AI reframe: detects the facecam for a split layout, and on IRL streams learns the streamer's face and follows it with smooth pans",
+  "Word-by-word animated captions, an AI narrator with ducked stream audio, and dubbing into 10 languages",
+  "Long-form AI Producer cuts 2 to 4 minute story videos with jump cuts, chapters and a generated thumbnail",
+  "A Gemini safety check reviews every clip for violence, spoilers, copyrighted music and brand safety before approval",
+];
+
+const STACK = ["TypeScript", "Node.js", "Next.js", "Convex", "Stripe", "Python", "Playwright", "LangGraph", "RAG", "FFmpeg", "faster-whisper", "Electron", "React Three Fiber", "PyTorch", "Hugging Face PEFT / TRL", "QLoRA", "Vitest", "OpenAI", "Gemini", "Claude Code"];
 
 export default function EngineeringPage() {
   return (
@@ -228,6 +245,66 @@ export default function EngineeringPage() {
             <a href="https://heypyxi.com" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-primary eng-btn-sm">VISIT PYXI</a>
             <a href="https://github.com/marzukchowdhury/Pyxi" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-ghost eng-btn-sm">VIEW THE CODE</a>
           </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 max-w-6xl mx-auto px-6 pt-10">
+        <div className="eng-card p-6 md:p-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="eng-h2">SolomindLM</h2>
+            <span className="eng-mono text-[11px] tracking-[0.2em] text-[#fde68a]">OPEN-SOURCE AI RESEARCH PLATFORM · WITH SAMIN TISAR · 2025 TO PRESENT</span>
+          </div>
+          <p className="mt-3 max-w-3xl text-slate-300">
+            An AI research workspace: collect sources, chat with them with citations, and turn them into reports, study
+            material and audio. Built with Samin Tisar. My work was on the prompts, LLM outputs, ingestion and chat.
+          </p>
+
+          <ul className="mt-8 grid md:grid-cols-2 gap-x-8 gap-y-3 text-sm text-slate-300">
+            {SOLOMIND_POINTS.map((pt) => (
+              <li key={pt} className="flex gap-3"><span className="text-[#5eead4]">▹</span><span>{pt}</span></li>
+            ))}
+          </ul>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {["RAG", "Prompt engineering", "TypeScript", "React", "Convex", "Expo", "Playwright"].map((t) => (
+              <span key={t} className="eng-chip">{t}</span>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a href="https://www.solomindlm.com" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-primary eng-btn-sm">VISIT SOLOMINDLM</a>
+            <a href="https://github.com/samintisar/SolomindLM" target="_blank" rel="noopener noreferrer" className="eng-btn eng-btn-ghost eng-btn-sm">VIEW THE CODE</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 max-w-6xl mx-auto px-6 pt-10">
+        <div className="eng-card p-6 md:p-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="eng-h2">RaidWorthy Clip Engine</h2>
+            <span className="eng-mono text-[11px] tracking-[0.2em] text-[#fde68a]">AI VIDEO PIPELINE · 2026</span>
+          </div>
+          <p className="mt-3 max-w-3xl text-slate-300">
+            A local AI video pipeline for RaidWorthy, a streamer-clipping brand I co-run. It finds the best moments in long
+            streams and edits them into captioned vertical Shorts, with a browser-based studio to review, edit and approve.
+          </p>
+
+          <ul className="mt-8 grid md:grid-cols-2 gap-x-8 gap-y-3 text-sm text-slate-300">
+            {RAIDWORTHY_POINTS.map((pt) => (
+              <li key={pt} className="flex gap-3"><span className="text-[#5eead4]">▹</span><span>{pt}</span></li>
+            ))}
+          </ul>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {["Python", "FFmpeg", "faster-whisper", "Gemini", "Computer vision", "Local GPU"].map((t) => (
+              <span key={t} className="eng-chip">{t}</span>
+            ))}
+          </div>
+
+          <p className="mt-6 text-xs text-slate-500">
+            Runs entirely on a local GPU (NVIDIA, AMD or CPU-only), with an editor that re-renders a clip in about 30 seconds
+            and exports to Premiere Pro and DaVinci Resolve. Private repository.
+          </p>
         </div>
       </section>
 
