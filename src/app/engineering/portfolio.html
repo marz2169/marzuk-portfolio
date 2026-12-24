@@ -343,7 +343,8 @@ h1 span{color:var(--aqua)}
 #pactions button:first-child:hover{background:white;color:#151622}
 #pstatus{color:#a2b8cc;font-size:.63rem;letter-spacing:.04em;margin-top:22px;padding-top:16px;border-top:1px solid var(--faint)}
 #chipbox{position:absolute;inset:0;background:radial-gradient(ellipse at 48% 54%,#17445a,#0a1525 74%)}
-#chip{touch-action:none;cursor:grab}#chip:active{cursor:grabbing}
+#chip{touch-action:pan-y pinch-zoom;cursor:grab}#chip:active{cursor:grabbing}
+#chipParts{display:none}
 #chipcontrols{position:absolute;bottom:12px;left:8%;width:84%;display:flex;gap:20px}
 #chipcontrols label{display:flex;align-items:center;gap:10px;font-size:.79rem;color:#e6f2ff;flex:1}
 input[type=range]{accent-color:var(--warm)}
@@ -384,7 +385,6 @@ body:has(dialog[open]){overflow:hidden}
  .case summary small{font-size:.82rem}
 }
 @media(max-width:890px){
- .navend>a:first-child{display:none}
  .product{padding:30px}
  .stat{gap:12px}.stat div{font-size:.95rem}
  h1{font-size:7.3vw}
@@ -395,7 +395,9 @@ body:has(dialog[open]){overflow:hidden}
  .hero-buttons{gap:16px}
  #play{font-size:.91rem;padding:12px 16px}
  #front-art{right:-3%;width:53%}
- .case summary small{display:none}
+ #station summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+ #station summary small{display:block;grid-column:1;grid-row:2;font-size:.84rem;line-height:1.4}
+ #station summary:after{grid-column:2;grid-row:1/3;align-self:center}
 }
 @media(max-width:740px){
  header{min-height:60px;flex-wrap:wrap;padding:14px 0 0;gap:12px}
@@ -587,7 +589,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:560px){
  [data-view=aurora]{--vh:clamp(610px,calc(97svh - var(--bar)),818px)}
- [data-view=aurora] .navend>a:first-child{display:none}
  [data-view=aurora] header{padding-left:4px;padding-right:4px;min-height:61px}
  [data-view=aurora] .hero-buttons{gap:9px}
  [data-view=aurora] #mutemotion{padding:12px;font-size:.76rem}
@@ -716,7 +717,8 @@ html:not(.still) #flow:not(.immediate) .version.failed .quotePart:after{animatio
 @container(max-width:650px){
  #station #write #whStage #wmode{width:100%;justify-content:space-between;gap:8px}
  #station #write #whStage #wmode button{font-size:clamp(.71rem,3.33cqw,.91rem);flex:initial}
- #station #write #whStage .controlbar .scope{display:none}
+ #station #write #whStage .controlbar{flex-direction:column;gap:0}
+ #station #write #whStage .controlbar .scope{padding-block:7px;font-size:.625rem}
  #flow{--trim:6cqw}
  .proofSpread{min-height:clamp(492px,126cqw,545px);display:flex;flex-direction:column-reverse;justify-content:space-between;padding:22px var(--trim) 7px;align-items:center;gap:7px}
  #flow .proofSpread .manuscript{width:100%}
@@ -741,7 +743,6 @@ html:not(.still) #flow:not(.immediate) .version.failed .quotePart:after{animatio
  #cinema .proofSpread{padding:25px var(--trim) 18px;min-height:490px}
  #flow .proofSpread .printArt{width:min(82%,268px)}
  #cinema #flow .printArt{width:min(85%,255px)}
- #flow .proofControls:after{grid-column:1/-1;content:'Simulated edit  /  Sample scores';font:500 .56rem var(--mono);letter-spacing:.045em;text-transform:uppercase;text-align:center;color:#4e5d56;padding-top:9px}
 }
 @container(max-width:350px){
  #setting .version{font-size:.98rem}
@@ -819,6 +820,8 @@ html:not(.still) #flow:not(.immediate) .version.failed .quotePart:after{animatio
 #memoryControls{margin:0 12% 17px;font:500 .73rem var(--mono)}
 #memoryControls input{width:100%}
 #memoryControls div{display:flex;justify-content:space-between}
+#memoryControls button{font:inherit;padding:0 6px;min-height:40px;min-width:44px}
+#memoryControls button[aria-pressed=true]{color:var(--warm);text-decoration:underline;text-underline-offset:4px}
 @container(max-width:945px){
  #station #pyxi .controlbar{gap:9px;flex-direction:column;align-items:stretch;padding:10px 12px}
  #station #pyxi .scope{text-align:center}
@@ -828,7 +831,7 @@ html:not(.still) #flow:not(.immediate) .version.failed .quotePart:after{animatio
 }
 @container(max-width:640px){
  #station #pmode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
- #station #pmode button{padding:8px 1px;font-size:clamp(.68rem,2.84cqw,.82rem)}
+ #station #pmode button{padding:8px 1px;font-size:clamp(.72rem,3.45cqw,.84rem);min-height:42px}
  #station #pmode button:last-child{grid-column:span 2}
  #station #pyxi .controlbar{padding:9px 8px}
  #station #pyxi .scope{font-size:.57rem}
@@ -1046,13 +1049,116 @@ footer div{flex-wrap:wrap}
 #flow #beats button:hover:before{background:var(--green)}
 #flow #beats button:after{background:#bfefe6;color:#0e272a}
 #flow #scenario{background:var(--surface);color:var(--inked)}
-#whStage #flow .proofControls:after{color:var(--night-mute)}
 #flow .printArt:before{
  content:"";position:absolute;inset:0;z-index:-1;
  background:radial-gradient(ellipse 34% 44% at 60% 30%,#ff92621c,transparent 98%),
             radial-gradient(ellipse 42% 44% at 46% 62%,#59d9cc14,transparent 97%)
 }
 #engraving .gulls{fill:#eaf9fd}
+
+/* Keep the name, all three contact links and the project index on small screens. */
+@media(max-width:540px), (min-width:741px) and (max-width:890px){
+ #top .brand{line-height:1.13;white-space:nowrap}
+ #top .brand .surname{display:block}
+}
+@media(max-width:740px){
+ #opening #top{padding-top:6px;gap:3px 6px}
+ #opening #top nav{padding-block:0}
+ #opening #top nav a,#top .navend a,#station .dev-intro nav a,footer a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:40px
+ }
+ #top .navend{gap:clamp(8px,2.8vw,16px);font-size:clamp(.76rem,3.5vw,.9rem);white-space:nowrap}
+ #top .navend .mail{min-height:38px;padding:5px 11px}
+ #station .dev-intro nav{margin-top:10px}
+ footer{gap:5px}
+ footer div{gap:0 14px}
+ #station :is(.external,.dev-links,.pyrefs){row-gap:4px}
+ #station :is(.external,.dev-links,.pyrefs,.essay) a,#switch,#ml a{
+  display:inline-flex;align-items:center;min-height:40px;padding:0;text-decoration:underline;
+  text-underline-offset:5px;border-bottom:0;max-width:100%
+ }
+ #station .answer button{min-width:40px;min-height:34px}
+ #station :is(#agents,#tones,#faults,#runs,#pactions,.metrics) button,
+ #resetWords,#playPath,.tryScene label,#whatif button,#remark button{min-height:42px}
+ #station :is(#agents,#tones,#faults,#runs) button{font-size:.81rem}
+ #station #draftMemo,#station #sheettable input{font-size:16px}
+ #station #sheettable input{min-height:34px}
+ #station #sheettable button{min-height:34px}
+ #station #apps input[type=range],#qualitySlider,#seek{min-height:34px}
+ #cinema .cinehead button,#cinema .cinefoot button{width:40px;height:40px;flex:none}
+}
+@media(max-width:390px){
+ #top .navend .outlink{display:none}
+ #station #pmode button{letter-spacing:-.025em}
+ footer div{width:100%;justify-content:space-between;column-gap:6px}
+}
+@media(max-width:365px){
+ #top .navend .mail{padding-inline:8px}
+ footer a{font-size:.72rem}
+}
+@media(max-width:560px) and (max-height:660px){
+ #opening{--vh:max(560px,100svh)}
+ #opening #hero{padding-bottom:117px}
+ #opening #launchers{bottom:10px}
+ #opening .hero-text h1{margin:13px 0}
+ #opening .hero-buttons{margin-top:15px}
+}
+/* Leave room around the eight step buttons, including at 320px. */
+@container(max-width:650px){
+ #station #write #whStage #wmode button{min-height:46px;font-size:clamp(.75rem,3.7cqw,.9rem)}
+ #chapterline{margin-inline:calc(2px - var(--trim));gap:0}
+ #beats{gap:0}
+ #beats button{height:44px;min-width:0}
+ #beats button:before,#beats button i{clip-path:inset(0 1.5px)}
+ #beats button:first-child:after{left:0;transform:none}
+ #beats button:last-child:after{left:auto;right:0;transform:none}
+ #backStep,#forwardStep{height:44px;width:clamp(37px,12cqw,46px)}
+ #station #pyxi .scope{font-size:.635rem}
+}
+@media(hover:none){
+ #beats button:hover:not(:focus-visible):after{display:none}
+}
+@container(max-width:349px){
+ #station #write #whStage #wmode{gap:4px}
+ #station #write #whStage #wmode button{font-size:clamp(.71rem,4.25cqw,.78rem)}
+ #station #faults button{white-space:normal}
+}
+/* Direct layer selection beside the model, clear of the two sliders. */
+@container(max-width:449px){
+ #station .desktop:has(#chipbox:not([hidden])){min-height:332px}
+ #station #chipbox{padding-bottom:28px}
+ #chipParts{display:block;position:absolute;inset:0 0 28px;pointer-events:none}
+ #cinema #chipParts{bottom:14px}
+ #chipParts button{
+  position:absolute;top:var(--anchor);transform:translateY(-50%);pointer-events:auto;
+  width:66px;min-height:44px;color:#c9ecf9;line-height:1.12;font-size:.755rem;font-weight:610;
+  padding:0 3px;text-wrap:balance
+ }
+ #chipParts button:nth-child(odd){left:2px}
+ #chipParts button:nth-child(even){right:2px}
+ #chipParts button[aria-pressed=true]{color:var(--warm);text-decoration:underline;text-underline-offset:3px}
+ #chipcontrols{bottom:2px}
+ #chipcontrols input{margin:0;height:36px}
+ #chipcontrols label{font-size:.8rem}
+}
+/* Use the full phone width for the tour when the phone is on its side. */
+@media(orientation:landscape) and (max-height:520px){
+ #cinema[open]{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,36%) 40px;
+  gap:6px 12px;align-items:center;width:98vw;padding:6px 10px;border-radius:12px
+ }
+ #screening{grid-column:1/-1;grid-row:1}
+ #mount{min-width:756px;left:50%;translate:-50% 0}
+ .cinehead{display:contents}
+ .cinehead b,.cinehead span{display:none}
+ #endfilm{grid-column:3;grid-row:2}
+ #ctext{grid-column:1;grid-row:2;justify-content:start;text-align:left;font-size:.88rem;padding:0;min-height:40px}
+ .cinefoot{grid-column:2;grid-row:2;gap:6px}
+ #playtime{font-size:.6rem}
+ #cinema .desktop{min-height:325px}
+ #cinema .pbody,#cinema .proofSpread{min-height:330px}
+ #cinema .proofSpread{padding-block:16px}
+}
 
 </style>
 </head>
@@ -1062,7 +1168,7 @@ footer div{flex-wrap:wrap}
 <header id="top">
  <a class="brand" href="#top" aria-label="Marzuk Haider Chowdhury, home"><span>Marzuk Haider <span class="surname">Chowdhury</span></span></a>
  <nav aria-label="Projects"><a href="#write">WriteHumanly</a><a href="#pyxi">Pyxi</a><a href="#workshop">In development</a></nav>
- <div class="navend"><a href="https://github.com/marzukchowdhury" target="_blank" rel="noopener">GitHub ↗</a><a href="https://marzuk-portfolio.vercel.app/Marzuk-Haider-Chowdhury-AI-Engineer-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><a href="mailto:marzukchowdhury23@gmail.com" class="mail">Contact</a></div>
+ <div class="navend"><a href="https://github.com/marzukchowdhury" target="_blank" rel="noopener">GitHub<span class="outlink" aria-hidden="true">&nbsp;↗</span></a><a href="https://marzuk-portfolio.vercel.app/Marzuk-Haider-Chowdhury-AI-Engineer-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="outlink" aria-hidden="true">&nbsp;↗</span></a><a href="mailto:marzukchowdhury23@gmail.com" class="mail">Contact</a></div>
 </header>
 
 <section id="hero" aria-labelledby="myname">
@@ -1205,12 +1311,13 @@ footer div{flex-wrap:wrap}
  <section id="historyApp" hidden>
   <div class="appbar"><i>◷</i> Memory Palace <span>Demo only</span></div>
   <div id="moments"></div>
-  <div id="memoryControls"><input type="range" id="past" min="0" max="2" step="1" value="2" aria-label="Explore sample history"><div><span>9:12</span><span>9:17</span><span>9:24</span></div></div>
+  <div id="memoryControls"><input type="range" id="past" min="0" max="2" step="1" value="2" aria-label="Explore sample history"><div id="historyTimes" role="group" aria-label="Select a snapshot"><button>9:12</button><button>9:17</button><button>9:24</button></div></div>
  </section>
 </div>
 
 <div id="flyer" aria-hidden="true"></div>
     <div id="chipbox" hidden><canvas id="chip" aria-label="Rotatable exploded model of a processor. Use the rotation and separation sliders below."></canvas>
+      <div id="chipParts" role="group" aria-label="Select a processor layer"></div>
       <div id="chipcontrols"><label>Rotate<input type="range" id="spin" min="-180" max="180" value="-34"></label><label>Separate<input type="range" min="0" max="100" value="78" id="explode"></label></div>
     </div>
    </div>
@@ -1466,10 +1573,23 @@ const sceneSpec={name:'Processor package',layers:[
  {part:'Heat spreader',size:126,y:3,thickness:9,tint:'#a6c5db',note:'The metal lid spreads heat over a larger area so a cooler can draw it away.'}
 ]};
 let rotation=-34,separation=78,chosenLayer=2,chipMotion=0,chipVisible=false;
+// Keep the callouts in place while the processor rotates beneath them.
+const layerAnchor=i=>.73-.16*i;
+function chooseLayer(i){
+ chosenLayer=i;showSpec=false;chipInfo();drawChip()
+}
+sceneSpec.layers.forEach(({part},i)=>{
+ const button=document.createElement('button');
+ button.style.setProperty('--anchor',layerAnchor(i)*100+'%');
+ button.textContent=part;button.onclick=()=>chooseLayer(i);
+ $('chipParts').append(button)
+});
 function drawChip(){
  const canvas=$('chip'),w=canvas.clientWidth,h=canvas.clientHeight;if(w<5||h<5)return;
+ const compact=$('chipParts').offsetWidth>0;
  const c=setup(canvas,w,h);c.clearRect(0,0,w,h);
  let theta=(rotation+chipMotion)*PI/180,dy=separation*.58+13,zoom=Math.min(w/255,(h-82)/(123+dy*2.62));
+ if(compact)zoom=Math.min(zoom,(w-144)/201);
  const pt=(x,z,y)=>[w/2+(x*cos(theta)-z*sin(theta))*zoom,h/2-6+((x*sin(theta)+z*cos(theta))*.49-y*.872)*zoom];
  function poly(points,fill,stroke,lw=.8){
   c.beginPath();for(const q of points)c.lineTo(...q);if(fill){c.closePath();c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
@@ -1509,11 +1629,14 @@ function drawChip(){
    const [a,b1]=pt(0,0,y),[d,e]=pt(1,0,y),[f,g]=pt(0,1,y);
    c.save();c.transform(d-a,e-b1,f-a,g-b1,a,b1);c.fillStyle='#2e4963';c.textAlign='center';c.font='700 15px Space';c.fillText('PYXI',0,2);c.font='600 5px Jet';c.fillText('PROCESSOR / 01',0,13);c.restore()
   }
-  if(separation>39){
+  if(compact||separation>39){
    const side=i%2?1:-1;
    const tip=edges.map(q=>pt(...q,y)).sort((a,b)=>side*(b[0]-a[0]))[0];
    const end=[tip[0]+side*10,tip[1]-6],col=chosenLayer===i?'#ffdf76':'#caeffc';
-   if(w>=450){
+   if(compact){
+    const x=side===1?w-68:68,ay=h*layerAnchor(i);
+    poly([tip,[(tip[0]+x)/2,ay],[x,ay]],null,col,i===chosenLayer?1.6:.8)
+   }else{
     poly([tip,end,[end[0]+22*side,end[1]]],null,col);c.fillStyle=col;c.font='550 11px Jet';c.textAlign=side===1?'left':'right';c.fillText(p.part,end[0]+side*4,end[1]-6)
    }
   }
@@ -1623,7 +1746,7 @@ const crew=[
  ['Trace','Uses opt-in history to help recover a window, file or message.']
 ];
 function agent(i){select('agents',i);$('job').textContent=crew[i][1];fade($('job'))}
-crew.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>agent(i);$('agents').append(b)});agent(0);
+crew.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>agent(i);$('agents').append(b)});
 let pm=0,ps=0,ghost=0,showSpec=false,ghosting=false,inspectUI=false;
 function cancelGhost(){clearTimeout(ghost);ghosting=false}
 function aim(){
@@ -1631,7 +1754,9 @@ function aim(){
  if(!dest||pm===2){f.style.left='83%';f.style.top='23%';return}
  const a=dest.getBoundingClientRect(),r=d.getBoundingClientRect();
  if(!r.width)return;
- const x=within((a.right-r.left)/r.width*100+2.2,10,94),y=within((a.top-r.top)/r.height*100,12,91);
+ // Account for the rotated wings near the edge of a phone screen.
+ const edge=Math.max(6,100*f.offsetWidth*.65/d.clientWidth);
+ const x=within((a.right-r.left)/r.width*100+2.2,10,100-edge),y=within((a.top-r.top)/r.height*100,12,91);
  let prevX=parseFloat(f.style.left),prevY=parseFloat(f.style.top);
  if(anim&&!filmSeeking&&Number.isFinite(prevX+prevY)&&Math.hypot(prevX-x,prevY-y)>4){
   for(let i=0;i<11;i++){
@@ -1698,8 +1823,9 @@ function startGhost(){
 }
 function chipInfo(){
  const p=sceneSpec.layers[chosenLayer];
+ select('chipParts',chosenLayer);
  pwords('Sketch · Layer 0'+(chosenLayer+1)+' / 04',p.part,p.note,'Interactive illustration · Drag to rotate',
- [['Next layer',()=>{chosenLayer=(chosenLayer+1)%4;showSpec=false;chipInfo();drawChip()}],[showSpec?'Explanation':'Scene data',()=>{showSpec=!showSpec;chipInfo()}]]);
+ [['Next layer',()=>chooseLayer((chosenLayer+1)%sceneSpec.layers.length)],[showSpec?'Explanation':'Scene data',()=>{showSpec=!showSpec;chipInfo()}]]);
  if(showSpec){$('ptext').replaceChildren(document.createElement('code'));$('ptext').firstChild.textContent=JSON.stringify({part:p.part,size:p.size,level:p.y,thickness:p.thickness,tint:p.tint},null,2)}
 }
 function pmode(i){
@@ -1744,7 +1870,7 @@ function sizeFilm(){
  if(!film.open||!mount.firstElementChild)return;
  const h=mount.offsetHeight;
  const maxH=Math.max(105,innerHeight*.94-($('cinema').offsetHeight-$('screening').offsetHeight)-6);
- const s=Math.min(1,maxH/h);
+ const s=Math.min(1,maxH/h,$('screening').clientWidth/mount.offsetWidth);
  mount.style.transform='scale('+s+')';$('screening').style.height=Math.ceil(h*s)+'px';aim()
 }
 new ResizeObserver(sizeFilm).observe(mount);
@@ -2372,6 +2498,8 @@ $('draftMemo').oninput=()=>{memoData=$('draftMemo').value};
 const historyData=[['Budget sheet','Ledger checked the quantities in a fictional workshop budget.',4],['Team update','Quill prepared an update for review in a sample document.',5],['Train seats','Scout paused at the confirmation step of a simulated booking.',1]];
 function recall(){
  const i=Number($('past').value);
+ select('historyTimes',i);
+ $('past').setAttribute('aria-valuetext',historyData[i][0]);
  $$( $('moments'),'button').forEach((b,j)=>{
   b.style.setProperty('--offset',j-i);b.style.zIndex=5-Math.abs(j-i);b.setAttribute('aria-pressed',j===i)
  });
@@ -2381,7 +2509,10 @@ function recall(){
 historyData.forEach(([name],j)=>{
  const b=document.createElement('button');
  b.innerHTML='<b>'+['09:12','09:17','09:24'][j]+'</b><strong>'+name+'</strong><span class="pastImage past'+j+'"></span>';
- b.onclick=()=>{$('past').value=j;recall()};$('moments').append(b)
+ b.tabIndex=-1;
+ const time=$('historyTimes').children[j];
+ time.setAttribute('aria-label',time.textContent+' · '+name);
+ time.onclick=b.onclick=()=>{$('past').value=j;recall()};$('moments').append(b)
 });
 $('past').oninput=recall;
 function auxiliary(i){
@@ -2392,7 +2523,7 @@ createSheet();
 
 
 $('launchbug').innerHTML=insect('launchsky');
-startTrack();wmode(-1);pmode(2);initExamples();landscape();
+agent(0);startTrack();wmode(-1);pmode(2);initExamples();landscape();
 let visibleSky=true,glowClock=0;
 function drawNight(){auroraArt();flares(0)}
 function nightFrame(t){
